@@ -1,0 +1,14 @@
+# Quick start:  docker compose up -d   ->  http://<server-ip>:3000
+services:
+  pmhub:
+    build: .
+    container_name: pmhub
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - TRUST_PROXY=true
+    volumes:
+      - pmhub-data:/data
+volumes:
+  pmhub-data:

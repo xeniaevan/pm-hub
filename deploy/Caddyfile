@@ -1,0 +1,8 @@
+# Replace pm.example.com with your purchased domain (or sub-domain).
+# Caddy obtains and renews the HTTPS certificate automatically.
+pm.example.com {
+    encode gzip
+    reverse_proxy pmhub:3000 {
+        flush_interval -1
+    }
+}

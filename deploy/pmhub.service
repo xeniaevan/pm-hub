@@ -1,0 +1,20 @@
+# systemd unit – keeps PM Hub running and restarts it after reboots/crashes.
+# sudo cp deploy/pmhub.service /etc/systemd/system/ && sudo systemctl enable --now pmhub
+[Unit]
+Description=PM Hub programme management app
+After=network.target
+
+[Service]
+Type=simple
+User=pmhub
+WorkingDirectory=/opt/pm-hub
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=3
+Environment=NODE_ENV=production
+Environment=PORT=3000
+Environment=TRUST_PROXY=true
+Environment=DATA_DIR=/var/lib/pmhub
+
+[Install]
+WantedBy=multi-user.target
